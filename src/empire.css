@@ -1,0 +1,43 @@
+/* Shared controls and personnel drawer. */
+header .boss{height:2.35rem;gap:.45rem;font-size:1.18rem;border-left:1px solid #666b7e;padding-left:1.2rem}
+header .controls{gap:1.2rem}
+header .controls .tool{padding-left:1.15rem}
+header nav{gap:1.55rem;transform:none}
+
+header .connection{font-size:1.25rem}
+.room-bar{z-index:4}
+.directory{position:relative;display:flex;gap:.65em;margin-right:auto}
+.directory button,.mode-toggle{font-weight:800;gap:.55em;padding:.85em 1em;border-radius:.6rem;line-height:1.35;white-space:nowrap}
+.room-pick{font-size:1.04em;border:1px solid #ff9c8c;box-shadow:0 .18em .56em #04081880}
+.room-list{display:grid;grid-template-columns:repeat(2,1fr);position:absolute;padding:.52rem;top:calc(100% + .55rem);left:0;background:#0d1427fa;max-height:calc(100cqh - 7rem);overflow:auto}
+.room-list button{justify-content:flex-start;font-size:1.1em}
+.room-list button svg{color:#9ba6c1}
+.room-list [aria-pressed=true],.room-list [aria-pressed=true] svg{color:var(--coral)}
+.camera,.map .spawn{z-index:2}
+.staff-row,.staff-actions,.profile-actions{display:flex;gap:.75rem;align-items:center}
+.staff-row{padding:1rem 0;border-bottom:1px solid var(--edge)}
+.staff-row .owner{padding:.64rem;flex:1}
+.staff-row .owner[aria-pressed=true]{background:#262e48}
+.staff-row .dot{margin-right:.55rem}.staff-row .dot.Fired{background:var(--coral)}
+.staff-actions{padding:1rem 0 1.5rem;margin-top:auto}
+.staff-actions .button{padding:.7rem;flex:1;gap:.46em;font-size:1.03rem}
+.danger{color:#ff938c;border-color:#ff7066}
+.dismiss-details{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem;padding:1.6rem .3rem}
+.dismiss-details .portrait{width:7.6rem}
+.dismiss-details h3{font-size:1.7rem;overflow-wrap:anywhere;display:block}
+.dismiss-details p{color:var(--muted);line-height:1.5;font-size:1.16rem}
+@media(max-width:1180px){
+
+  header .controls{gap:.8rem}header .controls .tool,header .boss{padding-left:.7rem}
+  header nav{gap:.85rem}
+  header nav button{font-size:1.32rem;padding:0 .65rem}
+}
+@media(max-width:960px){
+  header .boss span{display:none}
+  header .controls{gap:.7rem}header .boss{font-size:1.45rem}
+  header nav button{gap:.5em;font-size:1.18rem;padding:0 .38rem}
+}
+@media(max-width:779px){
+
+  header .controls{gap:.5rem}header .connection{font-size:1.1rem}
+}

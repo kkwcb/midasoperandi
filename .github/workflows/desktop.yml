@@ -1,0 +1,80 @@
+name: Desktop builds
+
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            target: darwin-arm64
+            format: zip
+          - runner: windows-2025
+            target: win32-x64
+            format: zip
+          - runner: ubuntu-24.04
+            target: linux-x64
+            format: tar.gz
+    env:
+      BUNDLE: MidasOperandi-${{ matrix.target }}
+      ARCHIVE: MidasOperandi-${{ matrix.target }}.${{ matrix.format }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check for accidental team data and credential literals
+        run: node scripts/check-source.mjs
+      - run: npm ci
+      - name: Test the application and local process fixtures
+        run: npm test
+      - name: Prepare the original Electron files for comparison
+        run: node node_modules/electron/install.js
+      - run: npm run package
+
+      # Keep the runtime notices beside the app, executable bits and framework links.
+      - name: Archive the Mac folder
+        if: runner.os == 'macOS'
+        run: ditto -c -k --norsrc --keepParent "release/$BUNDLE" "$ARCHIVE"
+      - name: Archive the Windows folder
+        if: runner.os == 'Windows'
+        run: tar.exe -a -cf "$env:ARCHIVE" -C release "$env:BUNDLE"
+      - name: Archive the Linux folder
+        if: runner.os == 'Linux'
+        run: tar -czf "$ARCHIVE" -C release "$BUNDLE"
+      - name: Verify the application and archive before upload
+        run: node scripts/verify-package.mjs "${{ env.ARCHIVE }}"
+      - name: Start the packaged desktop and run an offline watch
+        if: runner.os != 'Linux'
+        timeout-minutes: 4
+        run: node tests/packaged.mjs --allow-missing-webgl
+      - name: Start the packaged Linux desktop under Xvfb and run an offline watch
+        if: runner.os == 'Linux'
+        timeout-minutes: 4
+        run: >-
+          xvfb-run --auto-servernum --server-args="-screen 0 1600x1000x24 -nolisten tcp"
+          node tests/packaged.mjs --allow-missing-webgl
+      - name: Verify saved connections with a temporary macOS mock Keychain
+        if: runner.os == 'macOS'
+        timeout-minutes: 4
+        run: node tests/credentials-ui.mjs --packaged
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ env.ARCHIVE }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 7

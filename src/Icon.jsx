@@ -1,0 +1,55 @@
+import React from 'react'
+
+const glyphs = {
+  Crew:'M9 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M1.5 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0m15 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0M10.4 7.5l-4.5 7.8m7.7-7.8 4.5 7.8M7.5 18h9',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 3',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
+  next:'M9 5l7 7-7 7',
+  Watches:'M3 12h3l3-8 5 16 3-8h4',
+  weather:'M5 18a4 4 0 0 1-1-7.9 5.5 5.5 0 0 1 10 1.2A3.5 3.5 0 1 1 16.5 18ZM12 5a4 4 0 0 1 7 4M15 1v1M21 4l1-1M21 8h2M6 21v1m5-1v1m5-1v1',
+  repo:'M5 3a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h15V3ZM3 19a2 2 0 0 0 2 2h2m9 0h4m-10-3v5l2-2 2 2v-5M7 7h8M7 10h4',
+  socialX:'M3 3h5.5L21 21h-5.5zM20 3l-6.7 7.5M10.7 13.5 4 21',
+  pause:'M7 5h3v14H7ZM15 5h3v14h-3Z',
+  play:'M6 3l14 9-14 9Z',
+  trash:'M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 10v7m4-7v7',
+  radio:'M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM7.7 7.7a6 6 0 0 0 0 8.6M16.3 7.7a6 6 0 0 1 0 8.6M4.5 4.5a10.5 10.5 0 0 0 0 15M19.5 4.5a10.5 10.5 0 0 1 0 15',
+  cube:'M12 1 2 6.5v11L12 23l10-5.5v-11zM2 6.5 12 12l10-5.5M12 12v11',
+  shield:'M12 2 3 6v5c0 6 5 9 9 11 4-2 9-5 9-11V6ZM9 12l2 2 4-5',
+  coin:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM8 7h6a2.5 2.5 0 0 1 0 5H9h5a2.5 2.5 0 1 1 0 5H8M10 7v10m2-12v2m0 10v2',
+  exchange:'M3 7h17l-4-4m5 14H4l4 4M4 4v6m16 4v6',
+  money:'M18 7c-2-5-12-4-12 .5S18 10 18 16s-10 5-12 1M12 2v20',
+  coffee:'M3 8h14v8q0 4-4 4H7q-4 0-4-4ZM17 9h2a3 3 0 1 1 0 6h-2M6 2l1 2m4-2 1 2',
+  trade:'M3 3v17h18M6 15l5-6 3 3 7-8m-6 0h6v6',
+  shark:'M2 19q3-3 6 0t6 0 6 0l2 1M6 15q5-7 4-12 8 3 8 12',
+  terminal:'M2 3h20v14H2zM12 17v4m-5 0h10M6 7l3 3-3 3m6 0h5',
+  crown:'M4 16 2 6l6 4 4-7 4 7 6-4-2 10H4ZM5 20h14',
+  Lair: 'M1 20 6 8l3 2 2-6h5l2 6h2l3 10H1Z M8 20l2-4m4-4 1 2M6 8l1-3',
+  Missions: 'M12 1v5m0 12v5M1 12h5m12 0h5M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 12h.01',
+  Standup: 'M1 20c0-5 3-7 7-7s7 2 7 7M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm3-4a4 4 0 0 1 1 8m2 2q5 1 5 6',
+  settings: 'M9 4 10 2h4l1 2 2 1 2.5-.3 2 3.5-1.6 2V14l1.6 2-2 3.4L17 19l-2 1-1 2h-4l-1-2-2-1-2.5.4-2-3.4L4 14v-4L2.5 8l2-3.4L7 5Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+  layers:'M1 7l11-5 11 5-11 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+  minus:'M4 12h16', plus:'M4 12h16M12 4v16',
+  fit:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',
+  edit:'M12 4H5q-2 0-2 2v13q0 2 2 2h13q2 0 2-2v-7M8 16l1-4L19 2l3 3-10 10ZM17 4l3 3',
+  assign:'M20 12v8H3V3h13M8 11l4 4L22 4',
+  report:'M5 2h10l5 5v15H5zM14 2v6h6M9 12h7M9 16h7',
+  x:'M4 4l16 16M4 20 20 4', check:'M3 12l6 6L21 5',
+  user:'M3 21c0-5 4-8 9-8s9 3 9 8M17 7A5 5 0 1 1 7 7a5 5 0 1 1 10 0',
+  recruit:'M2 21c0-6 4-9 11-9m2-4a6 6 0 0 0-5-6 5 5 0 0 0 0 10m8 1v9m-4.5-4.5h9',
+  role:'M2 7h20v14H2zM8 7V3h8v4M2 12h20',
+  brain:'M12 5a3 3 0 0 0-6 1 4 4 0 0 0-2 6 4 4 0 0 0 2 6 3 3 0 0 0 6 1zm0 0a3 3 0 0 1 6 1 4 4 0 0 1 2 6 4 4 0 0 1-2 6 3 3 0 0 1-6 1M6 6v2m12-2v2M6 16v2m12-2v2',
+  upload:'M12 16V3m-5 5 5-5 5 5M3 14v7h18v-7',
+  down:'M5 9l7 7 7-7',
+  back:'M20 12H4m7-7-7 7 7 7',
+  refresh:'M21 4v6h-6m6 0a9 9 0 1 0 0 5',
+  folder:'M2 5h8l2 3h10v12H2z',
+  handoff:'M2 7h18m-5-5 5 5-5 5M22 17H4m5 5-5-5 5-5',
+  stop:'M5 5h14v14H5z',
+  send:'M2 2l21 10L2 22l3-9 10-1-10-1Z',
+}
+
+export default function Icon({name, size = '1.28em'}) {
+  const solid = name === 'send'
+  return <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill={solid ? 'currentColor' : 'none'}
+    stroke={solid ? 'none' : 'currentColor'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={glyphs[name]}/></svg>
+}

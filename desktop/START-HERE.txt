@@ -1,0 +1,83 @@
+MIDAS OPERANDI    /    Field manual for Big Boss
+
+Launch
+  Extract the entire archive into a folder you own. Keep its files together.
+  macOS     Open Midas Operandi.app.
+  Windows   Open Midas Operandi.exe.
+  Linux     Launch './Midas Operandi' in the extracted folder.
+
+The app includes its own runtime. You need WebGL 2 graphics. This is a
+development build without publisher verification. If the OS blocks the app,
+check where the archive came from and the publisher's build instructions.
+Keep the OS security controls enabled.
+
+Visit the break room
+  Choose Rooms > Break room. Idle agents walk to the sofas and chat. Use
+  Next topic to switch conversations. Their banter is scripted on this
+  device, costs no requests and stays out of meetings and agent memory.
+
+Run a meeting
+  Choose Crew > Call meeting. Pick up to eight agents and press Gather team.
+  Present your idea to everyone or click one person to ask for their view.
+  Feedback uses one Codex request per selected speaker. Notes only saves a
+  local note. Later questions can include these notes.
+
+  Use Assign roles to choose who will work on the project. Save plan and
+  adjourn ends the meeting without starting work. To start, use Team plan >
+  Review launch > Send assignments. Project roles leave profiles unchanged.
+
+First assignment
+  Choose Open training lair at startup or in Settings. Start the guided
+  mission, review Vega's request and let Nova take over. These are scripted
+  teammates, sample prices and simulated approvals. No account is needed.
+  End training to close this separate session.
+
+  In your regular lair, try Watches > Team pulse. Choose an agent to follow
+  the queue. Add a weather or service status watch for a public live reading.
+  Watches run while Midas Operandi is open. Pause all watches stops recurring checks.
+  Choose Reminder to assign a local timer. It defaults to once in 15 minutes.
+  Enable desktop notifications in Settings for alerts while using other apps.
+
+Background work
+  Settings > Run in background hides the window and mutes audio. Scheduled
+  checks and missions continue while your computer is awake, including any
+  paid work you approved. Use the menu bar or tray icon to show the lair or
+  quit. Opening the app again also brings the lair back. A dot on the crown
+  means the CEO office has a summary of work while you were away.
+
+  Closing the main window quits. Your team, work files and mission history
+  stay on this computer. Running and queued missions become Blocked. Review
+  partial edits in Settings > Open workspace before using Missions > Retry
+  or Hand off. An overdue scheduled watch catches up once on reopening.
+
+Explore
+  Click a portrait or mint diamond to meet an agent. Right-click the floor
+  to move the selected agent. Drag to pan, scroll to zoom and press F for
+  the whole lair. Ctrl+K (Command+K on Mac) opens search and shortcut help.
+  The crown opens your CEO office. Settings > Quick start reopens the guide.
+  Confirming termination permanently retires an operative. Try it in training.
+
+Optional accounts
+  Use Settings > Manage integrations to connect your own services. Some
+  providers charge for usage. Only authorize recurring checks you want.
+  AI missions use a separately installed, signed-in Codex CLI. Once it is
+  installed, run codex login in a terminal, then check sign-in in Settings.
+  If you already have a trusted local Ollama model, the brain icon beside
+  Status report opens a separate one-question chat with no account required.
+  If secure storage is unavailable, check your operating system keychain.
+  Keep keys out of agent chat, missions and the shared workspace.
+
+Your local team
+  In Settings, use Private team backup and choose a private folder. Your
+  team copy is unencrypted. Read RESTORE.txt before moving it to another
+  machine. Quit before copying the workspace separately. Never include
+  your profile in a bug report or put it in a public repository.
+
+  Your team keeps its original folder name for compatibility.
+  macOS     ~/Library/Application Support/Subrosa/
+  Windows   %APPDATA%\Subrosa\
+  Linux     $XDG_DATA_HOME/Subrosa/ or ~/.local/share/Subrosa/
+
+If a second copy reports the team is in use, switch to the first copy.
+If graphics fail, check WebGL 2 support and your graphics driver. The source
+distribution includes docs/setup.md for setup, migration and privacy details.

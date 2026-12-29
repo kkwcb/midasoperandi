@@ -1,0 +1,15 @@
+.map {container-type:inline-size}
+.room-bar{position:absolute;display:flex;align-items:flex-start;justify-content:space-between;inset:1rem var(--pad) auto;gap:.6rem;pointer-events:none;font-size:1.06rem}
+.room-bar>*{pointer-events:auto}
+.summon{display:flex;align-items:center}
+.room-bar .level,.summon{position:relative;top:auto;left:auto;padding:.92em 1em;font-size:inherit;gap:.65em;font-weight:750;line-height:1.3;white-space:nowrap}
+.summon select{position:absolute;inset:0;opacity:0;width:100%}
+.summon:focus-within{outline:2px solid var(--mint)}
+.summon:hover,.level:has(select):hover{background:var(--surface)}
+.lair .briefing{border-left:1.5px solid var(--edge);padding:0 var(--pad) 1.6rem}
+.lair .briefing .team-title{flex-wrap:wrap;gap:.7rem;padding:.85rem 0}
+.lair .briefing .team-title h1{font-size:1.85rem}
+.lair .briefing .team-title .button{padding:.48rem .8rem;font-size:1rem;min-height:2.65rem}
+.lair .briefing .empty{padding:1rem}
+.lair .briefing .lineup .portrait{width:4rem}
+.lair .briefing .message>div{max-width:100%;flex:1}

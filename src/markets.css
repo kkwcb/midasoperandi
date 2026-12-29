@@ -1,0 +1,81 @@
+.display-board{position:absolute;text-align:left;font-size:1.06em;gap:1.3em;line-height:1.25;font-variant-numeric:tabular-nums;overflow:hidden;display:flex}
+.display-board>svg{position:absolute;color:#abc9e8;right:.65em;top:.65em}
+.trading-board{left:13.45%;top:14.68%;width:73%;height:27.4%;padding:1em 1.45em;background:#04142eaa}
+.market-label,.goal-title{color:#ffcd69;letter-spacing:.065em;text-transform:uppercase;font-weight:900}
+.ticker-summary{display:flex;flex-direction:column;align-items:flex-start;flex:1.15;line-height:1.2;gap:.22em}
+.ticker-summary :is(.market-figure,.wallet-balance){font-size:1.56em;font-weight:900;letter-spacing:-.035em;white-space:nowrap}
+.ticker-summary small{color:#adbfda;font-size:.9em;font-weight:500}
+.tape{flex:2.15;padding-left:1em;border-left:1px solid #8bb4dd55;display:flex;flex-direction:column}
+.tape-row{display:flex;align-items:center;gap:.65em;line-height:1.88}
+.tape-row>*:first-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tape-row>*:last-child{min-width:5.1em;text-align:right}
+.tape-row:first-child{color:#b6c9e6;border-bottom:1px solid #345478;font-size:.95em}
+.tape-row span:nth-child(3){color:#a3b5cd;font-size:.92em}
+.no-data{padding:.8em 0;color:var(--muted)}
+.gain{color:#50f2a7}.loss{color:#ff7974}.flat{color:#ccd5e7}
+.funding-board{width:59%;left:20.5%;top:16.2%;padding:1.35em 1.8em 1.65em;justify-content:center;text-align:center;box-shadow:0 .5em 2em #04081a99,inset 0 0 2.5em #24889955;border:2px solid #e5ac57;background:#031a2bf5;border-radius:1em}
+.funding-board:hover:not(:disabled){background:#0e2e3b}
+.funds-goal{display:flex;flex-direction:column;flex:1;gap:.36em;font-size:1.15em}
+.funds-goal strong{font-size:2.75em;letter-spacing:-.04em;line-height:1.1}
+.fund-track{display:block;background:#334660;border-radius:5em;height:.64em;overflow:hidden;margin:.2em 0}
+.fund-track i{display:block;height:100%;background:var(--mint);box-shadow:0 0 .48em var(--mint)}
+.ledger{width:min(62rem,95vw);padding-bottom:1.3rem;font-size:1.1rem;line-height:1.42;font-variant-numeric:tabular-nums;user-select:text;touch-action:auto;border-color:#647392}
+.ledger .dialog-title{border:0;font-size:2rem;gap:.6em}
+.ledger .dialog-title>svg{color:var(--mint)}
+.ledger-source{font-size:.52em;color:var(--muted);font-weight:650}
+.ledger .totals{display:grid;grid-template-columns:1fr 1fr 1.18fr;align-items:stretch;gap:1px;background:#344159;border:1px solid #344159;border-radius:.8em;overflow:hidden}
+.ledger .totals>*{display:flex;flex-direction:column;justify-content:center;line-height:1.2;gap:.25em;padding:1.1em;background:#141f37}
+.ledger .totals .funds-goal{font-size:1em;background:linear-gradient(122deg,#102136,#13303b)}
+.ledger :is(.goal-title,.market-label){font-size:.82em}
+.ledger .totals strong{font-size:1.87em;letter-spacing:-.045em;line-height:1.2;font-weight:850;overflow-wrap:anywhere}
+.ledger .totals strong b{font-weight:inherit}
+.ledger .totals small,.ledger .funds-goal span:last-child{font-size:.9em;color:#c5cee2}
+.ledger .fund-track{margin:0 0 .1em;height:.46em}
+.ledger .funds-goal span:last-child b{color:var(--mint)}
+.ledger-range,.market-tools{display:flex;align-items:center;gap:.55em}
+.ledger-range{margin:1em 0 .5em;border-bottom:1px solid #344159}
+.ledger-range button{color:var(--muted);padding:.55em .72em;line-height:1.5;border-bottom:.2em solid transparent}
+.ledger-range b{padding:0 .5em;border-radius:.35em;font-size:.84em;color:var(--white);background:#324461}
+.ledger-range button[aria-pressed=true]{color:var(--white);border-bottom-color:var(--mint)}
+.ledger .table-scroll{overflow:auto;max-height:38vh;overscroll-behavior:contain}
+.ledger .table-scroll:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.ledger table{width:100%;border-spacing:0;font-size:.98em;text-align:left}
+.ledger :is(th,td){padding:.61em .67em;border-bottom:1px solid #2c3852;white-space:nowrap}
+.ledger th{position:sticky;top:0;background:#1a253e;letter-spacing:.025em}
+.ledger td:first-child{white-space:normal;min-width:9em;overflow-wrap:anywhere;font-weight:750}
+.ledger :is(th,td):nth-last-child(-n+3){text-align:right}
+.ledger tbody tr:hover{background:#1a263b}
+.ledger time,.ledger th,.ledger p,.market-tools span,.ledger details{color:#bfcbe2;font-size:.93em}
+.ledger p{margin-top:.75em}.market-tools{margin:.8em 0;justify-content:space-between}
+.market-tools .button{font-size:.94em;min-height:2.4em;padding:.5em .85em;border-color:#6f7b98}
+.ledger .ledger-empty{padding:1em;text-align:center}
+.ledger .notice,.ledger .totals .notice{color:#ffca6e}
+.ledger summary{cursor:pointer;font-weight:650}
+.ledger summary:hover{color:var(--white)}
+@container (max-width:680px){
+  .display-board{font-size:max(10px,1.2em);gap:.5em;padding:.6em}
+  .tape-row{gap:.4em}.tape-row span:nth-child(3),.display-board>svg{display:none}
+  .display-board :is(.market-figure,.wallet-balance){font-size:1.3em}.display-board .market-label{letter-spacing:0}
+  .display-board .tape{padding-left:.6em;flex:1.8}
+  .funding-board{width:68%;left:16%;padding:1em}
+}
+@media(max-height:670px) and (min-width:1000px){.tape-row{line-height:1.63}}
+@media(max-width:779px){
+  .display-board{font-size:9px}.tape-row{line-height:1.4}
+  .ledger .totals>*{padding:.8em}
+  .ledger .totals strong{font-size:1.5em}
+}
+@media(max-width:630px){
+  .ledger-source{display:none}
+  .ledger .dialog-title{font-size:1.65rem}
+  .ledger .totals{grid-template-columns:1fr 1fr}
+  .ledger .funds-goal{grid-column:1/-1}
+  .ledger-range button{padding-inline:.28em}
+  .ledger .table-scroll{max-height:32vh}
+}
+.private-ledger{padding:3rem 2rem 4rem;display:grid;gap:1rem;justify-items:center;text-align:center}
+.private-ledger>svg{color:var(--gold)}
+.private-ledger h3{font-size:1.86rem;font-weight:860}
+.private-ledger p{max-width:36rem;color:var(--muted);line-height:1.5}
+.private-ledger button{margin-top:1rem}
+.ledger .market-tools{flex-wrap:wrap;gap:.7rem}

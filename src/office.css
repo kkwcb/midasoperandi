@@ -1,0 +1,33 @@
+.office-desk{height:100%;overflow:auto;padding:1.6rem 1.45rem 2rem;background:linear-gradient(143deg,#202339 0%,#0b1122 47%);border-left:1px solid #354464;scrollbar-width:thin}
+.office-head,.office-desk h2,.office-volume,.office-link{display:flex;align-items:center;gap:.75rem}
+.office-head{color:var(--gold);font-size:1.15rem}
+.office-head time,.office-desk h2 span{font-size:.96rem;margin-left:auto;color:var(--muted);font-weight:550}
+.office-desk h1{font-size:2.15rem;letter-spacing:-.045em;font-weight:900;line-height:1.2;margin:.6rem 0 1.14rem}
+.office-desk h2{font-size:1.25rem;font-weight:850}
+.office-brief{border:1px solid #3a6976;border-radius:1rem;background:linear-gradient(144deg,#133541,#142138);padding:1.15rem 1.24rem}
+.office-brief h2,.office-volume strong{font-size:1.67rem;color:#77f5da;font-weight:870}
+.office-brief.attention{background:linear-gradient(145deg,#3d2737,#151d35);border-color:#785342}
+.office-brief.attention h2,.office-link.urgent b{color:var(--gold)}
+.office-brief p{font-size:1.07rem;color:#d2e0f4;line-height:1.4;margin:.45rem 0 .96rem}
+.office-brief .button{font-size:1.06rem;padding:.66rem .93rem;min-height:2.7rem;width:100%;border:1px solid #88afcf88}
+.office-volume{justify-content:space-between;padding:1.18rem .32rem;color:var(--muted);font-size:.99rem}
+.office-volume strong{color:var(--white);display:block;font-variant-numeric:tabular-nums}
+.office-link{width:100%;border-top:1px solid #343f58;min-height:3.35rem;font-size:1.08rem}
+.office-link b{margin-left:auto}
+.office-link svg{color:#90a8d0}
+header .boss{position:relative}
+.away-dot{position:absolute;right:-.36rem;top:-.13rem;width:.7rem;height:.7rem;border-radius:50%;background:#7bf6df;box-shadow:0 0 0 2px #0b1122}
+.away-summary{margin-bottom:1rem;padding:.85rem 1rem .5rem;border-radius:1rem;background:linear-gradient(135deg,#192e40,#131d35);border:1px solid #406785}
+.away-summary>div{display:flex;align-items:center;justify-content:space-between}
+.away-summary h2,.away-summary .office-link b{color:#7bf6df}
+.away-summary .tool{height:2rem;width:2rem;flex-shrink:0}
+.away-summary p{margin:.17rem 0 .6rem;color:#b6c7db;font-size:.97rem}
+.away-summary .office-link{min-height:2.85rem;text-align:left}
+.office-actions{margin-bottom:1.5rem;border-bottom:1px solid #343f58}
+.office-staff{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.72rem}
+.office-staff button{justify-content:start;padding:.54rem .36rem;text-align:left;border-radius:.6rem}
+.office-staff .portrait{width:3.1rem;border-radius:50%}
+.office-staff button span:not(.portrait){font-size:.91rem;font-weight:550;color:#afc4da}
+.office-staff b{display:block;color:var(--white);font-size:1.13rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.office-staff .dot{margin-right:.35rem}
+@media(max-height:720px){.office-desk{padding:1.1rem}.office-volume{padding:.8rem .3rem}.office-link{min-height:2.9rem}.office-actions{margin-bottom:.9rem}}

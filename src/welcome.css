@@ -1,0 +1,63 @@
+.welcome{height:100%;padding:2rem 1.65rem 1.65rem;background:radial-gradient(circle at 100% 0%,#273052,transparent 38%),#0c1122;border-left:1px solid #44516c;overflow:auto;scrollbar-width:thin}
+.welcome small{display:block;color:var(--gold);font-size:.92rem;letter-spacing:.15em;text-transform:uppercase;font-weight:850}
+.welcome-emblem{float:right;color:#ffd56a;background:#ffc46315;border:1px solid #ffca6c60;padding:.7rem;border-radius:1.2rem;transform:rotate(8deg)}
+.welcome h1{color:var(--warm);letter-spacing:-.045em;font-size:3.15rem;line-height:1.01;font-weight:950;margin:.58rem 0 1.18rem}
+.welcome-crew{display:flex;margin:.92rem 0 1.1rem;padding-left:.4rem}
+.welcome-crew button{width:min(17.6%,4.4rem);border:2.5px solid #11182a;box-shadow:0 0 0 1px #ffffff28;border-radius:50%;margin-left:-.45rem}
+.welcome-crew button:hover,.welcome-crew button:focus-visible{border-color:var(--mint);z-index:1}
+.welcome-crew .portrait{width:100%;border-radius:50%}
+.welcome p{font-size:1.09rem;line-height:1.45;color:#bfcae1;font-weight:510}
+.welcome section{padding:1.08rem 1.12rem;background:linear-gradient(149deg,#1e3145,#141d34);border:1px solid #40536b;border-radius:1.1rem;margin:1.28rem 0 .45rem}
+.welcome section h2{font-size:1.24rem;display:flex;align-items:center;gap:.62rem;margin-bottom:.5rem}
+.welcome section h2 svg{color:#64e9d4}
+.welcome .button{width:100%;min-height:2.9rem;margin-top:.92rem}
+.welcome-link{width:100%;text-align:left;padding:1.08rem 0;justify-content:start;gap:1rem;border-bottom:1px solid #2a3651}
+.welcome-link>svg{color:#9aadd6}
+.welcome-link>svg:last-child{margin-left:auto}
+.welcome-link h3{font-size:1.13rem;line-height:1.55}
+.welcome-link p{font-size:1rem}
+.welcome-link .dot{margin-right:.44rem}
+.welcome .welcome-explore{border-color:#59647e;margin-top:1.3rem}
+.introduction .welcome-link{padding:.89rem 0}
+.introduction .welcome-explore{margin-top:1rem}
+@media(max-height:770px){
+  .welcome{padding:1.28rem}
+  .welcome h1{font-size:2.48rem}
+  .welcome p{font-size:1rem}
+  .welcome section{margin:.89rem 0 .25rem}
+  .welcome-link,.introduction .welcome-link{padding:.68rem 0}
+}
+@media(max-height:640px) and (min-width:780px) {
+  .welcome{padding:1rem 1.2rem}
+  .welcome h1{font-size:2.2rem;margin:.4rem 0 .65rem}
+  .welcome-crew{margin:.65rem 0}
+  .welcome-crew button{width:3.65rem}
+  .welcome .welcome-explore{margin-top:.9rem}
+  .introduction h1{font-size:1.98rem}
+  .introduction h1 br{display:none}
+  .introduction .welcome-link{padding:.48rem 0}
+  .introduction section{padding:.78rem .94rem;margin:.68rem 0 .15rem}
+}
+.training-bar{background:linear-gradient(105deg,#173c48,#112938);display:flex;align-items:center;gap:1.2rem;flex:none;height:2.35rem;padding:0 1.5rem;color:#d1fffd;border-bottom:1px solid #41838b;font-size:1.01rem;font-weight:800}
+.training-bar span{margin-right:auto;display:flex;align-items:center;gap:.65rem}
+.training-bar button{height:100%;font-size:.97rem}
+.training-bar button:last-child{color:var(--gold)}
+.training h1{font-size:2.7rem;margin:1rem 0 .7rem;text-wrap:balance}
+.training .training-tally{display:flex;justify-content:space-between;align-items:center}
+.training-tally strong{font-size:1rem;color:#8bf2d9;font-variant-numeric:tabular-nums}
+.training-meter{display:flex;gap:.38rem;margin-top:.64rem}
+.training-meter i{height:.34rem;flex:1;border-radius:1rem;background:#41506a}
+.training-meter .earned{background:var(--mint)}
+.training section{border-color:#387175}
+.training .welcome-link>svg:first-child{color:#68ead7}
+.training-check{display:inline-flex;flex:none;align-items:center;justify-content:center;width:1.37rem;height:1.37rem;background:var(--mint);border-radius:50%}
+.training .training-check svg{color:var(--navy);stroke-width:3}
+.training-actions{display:flex;gap:.5rem}
+.training-actions .button{flex:auto;width:auto;padding:.62rem .72rem;font-size:1.08rem;gap:.45rem}
+.training p{overflow-wrap:anywhere}
+@media(max-height:720px){
+  .training h1{font-size:1.95rem;margin:.65rem 0 .5rem}
+  .training .welcome-link{padding:.56rem 0}
+  .training section{padding:.75rem .9rem;margin:.82rem 0 .25rem}
+  .training .button{margin-top:.7rem;min-height:2.85rem}
+}

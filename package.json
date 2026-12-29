@@ -1,0 +1,38 @@
+{
+  "name": "midas-operandi",
+  "version": "3.2.0",
+  "private": true,
+  "type": "module",
+  "productName": "Midas Operandi",
+  "main": "desktop/main.mjs",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "npm run build && electron .",
+    "training": "npm run build && electron . --training",
+    "desktop:endurance": "node tests/desktop-endurance.mjs",
+    "package": "npm run build && node scripts/package.mjs",
+    "check:source": "node scripts/check-source.mjs",
+    "build": "vite build",
+    "mac": "npm run build && bash build-mac.sh",
+    "test": "node --test tests/*.test.mjs",
+    "ui": "npm run mac && bash tests/build-driver.sh && node tests/ui.mjs",
+    "desktop:test": "npm run build && node tests/desktop.mjs",
+    "endurance": "node tests/endurance.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "react": "17.0.2",
+    "react-dom": "17.0.2",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2",
+    "playwright-core": "1.66.1",
+    "vite": "7.3.8",
+    "vite-plugin-singlefile": "2.3.4"
+  }
+}

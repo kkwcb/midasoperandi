@@ -1,0 +1,77 @@
+// Offline training uses the real reminder scheduler. This check takes a minute.
+import assert from 'node:assert/strict'
+import { mkdtemp, readFile, readdir } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { tmpdir } from 'node:os'
+import { _electron as electron } from 'playwright-core'
+import { closeFixture,offlineOptions } from './portable-electron.mjs'
+
+const directory=await mkdtemp(join(tmpdir(),'subrosa-reminder-'))
+const options=offlineOptions(directory)
+let app
+try{
+  app=await electron.launch({...options,args:[...options.args,'.','--training','--quiet-training']})
+  const p=await app.firstWindow()
+  p.setDefaultTimeout(16000)
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  await p.locator('.training').waitFor()
+  const root=resolve(await app.evaluate(({app})=>app.getPath('userData')),'..')
+  assert(root.includes('subrosa-training-'))
+  const watch=async()=>JSON.parse(await readFile(join(root,'team.json'),'utf8')).watches[0]
+  const button=name=>p.getByRole('button',{name,exact:true})
+  const click=name=>button(name).click()
+  const message='Review rehearsal notes'
+  await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].setContentSize(800,600))
+  await click('Watches')
+  await p.locator('.source-tile').getByText('Reminder',{exact:true}).click()
+  const interval=p.getByLabel('Remind every')
+  const text=p.getByLabel('Remind me to')
+  assert.equal(await interval.inputValue(),'900')
+  assert.equal(await p.getByLabel('Stop after').inputValue(),'1')
+  assert.equal(await text.getAttribute('maxlength'),'160')
+  await text.fill('   ')
+  assert(await button('Start watch').isDisabled())
+  await text.fill(message)
+  await interval.selectOption('60')
+  await click('Start watch')
+  await p.locator('.reminder-next').waitFor()
+  const first=await watch()
+  assert.deepEqual([first.query,first.remaining,first.checks,first.nextAt-first.createdAt],[message,1,0,60000])
+  await click('Hand off')
+  await p.locator('.watch-confirm select').selectOption({label:'Cipher'})
+  await click('Confirm handoff')
+  await button('Follow Cipher').waitFor()
+  assert.equal((await watch()).nextAt,first.nextAt)
+  await click('Close panel')
+  console.log('Waiting for the real one-minute reminder in the isolated training window.')
+  const cue=button('Reminder due from Cipher')
+  await cue.waitFor({timeout:80000})
+  assert(!(await cue.innerText()).includes(message))
+  await cue.click()
+  const recap=p.getByRole('region',{name:'Reminder recap'})
+  await recap.waitFor()
+  const due=await watch()
+  assert(due.lastAt>=first.nextAt)
+  assert.deepEqual([due.checks,due.remaining,due.paused],[1,0,true])
+  assert.deepEqual(await recap.locator('.watch-totals b').allTextContents(),['1','0','1'])
+  assert.equal(await button('Draft follow-up').count(),0)
+  assert(await button('Remind now').isDisabled())
+  await click('Edit watch')
+  await p.getByLabel('Reminders left').fill('2')
+  await p.getByLabel('Alert me').selectOption('off')
+  await click('Save changes')
+  await click('Resume')
+  await p.locator('.reminder-next').waitFor()
+  const resumed=await watch()
+  assert.equal(resumed.checks,1)
+  assert(resumed.nextAt>Date.now())
+  await click('Remind now')
+  await p.locator('.watch-history details').nth(1).waitFor()
+  const silent=await watch()
+  assert.deepEqual([silent.checks,silent.remaining,silent.history[0].alert],[2,1,false])
+  await click('Pause')
+  assert.deepEqual(await readdir(directory),[])
+  assert.deepEqual(errors,[])
+  console.log('One-time reminder, handoff, local alert, recap, silent repeat and manual delivery passed.')
+}finally{await closeFixture(app,directory)}

@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.mjs text eol=lf
+*.ico binary
+*.icns binary
+*.jpg binary
+*.png binary
+*.m4a binary
+*.wav binary
