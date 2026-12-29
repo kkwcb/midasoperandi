@@ -167,6 +167,8 @@ The optional `SUBROSA_HOME` environment variable selects a different team direct
 
 ## Troubleshooting
 
+- **Linux closes before a window appears**. Launch the executable from a terminal to see the error. If Electron reports a sandbox or namespace error, check whether the system restricts user namespaces. [Ubuntu's AppArmor guide](https://documentation.ubuntu.com/security/security-features/privilege-restriction/apparmor/) describes application profiles. Ask your administrator to review a profile for the specific trusted installation. Keep Chromium sandboxing and system security controls enabled. CI uses a temporary profile for its test copy only.
+
 - If a source build reports **Failed to resolve /src/main.jsx**, check the full checkout path for a `#` or `?`. Move the checkout to a simple path like `Projects/MidasOperandi` and retry `npm start`. Extracted desktop applications run without Vite.
 
 - **Codex offline**. Check `codex login status` in a terminal. If a GUI launch cannot locate the CLI, launch with `SUBROSA_CODEX` set to an absolute path to your Codex executable or JS entry point. On Windows, the app also looks for the npm installation under the current user's AppData folder. Reopen and use **Settings → Check sign-in**.
