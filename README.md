@@ -18,7 +18,7 @@ You’re **Big Boss**. Call your agents to the conference table, pitch an idea a
 
 ## Start playing
 
-Install [Node.js 24](https://nodejs.org/en/download) with npm and [Git](https://git-scm.com/downloads). Use a computer with WebGL 2 and an internet connection for the initial install and Electron download.
+Install [Node.js 24](https://nodejs.org/en/download) with npm and a current version of [Git](https://git-scm.com/downloads). Use a computer with WebGL 2 and an internet connection for the initial install and Electron download.
 
 ```sh
 git clone https://github.com/kkwcb/midasoperandi.git
@@ -26,6 +26,8 @@ cd midasoperandi
 npm ci
 npm start
 ```
+
+**Without Git** · [Download the source ZIP](https://github.com/kkwcb/midasoperandi/archive/refs/heads/main.zip), extract it and open a terminal in the folder containing `package.json`. Run `npm ci` and then `npm start`. This also works if an older Git client has trouble cloning a SHA-256 repository.
 
 Choose **Explore the lair** for a persistent team. Click a mint diamond to follow an agent, press **F** to see all 11 rooms, or use **⌘K / Ctrl+K** to find an action.
 
