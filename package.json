@@ -1,5 +1,6 @@
 {
   "name": "midas-operandi",
+  "description": "Orchestrate AI agents in a 3D desktop workspace. Delegate Codex tasks, approve edits and schedule recurring checks and reports.",
   "version": "3.2.0",
   "private": true,
   "type": "module",

@@ -2,7 +2,7 @@
 
 # Midas Operandi
 
-**Run a team of AI agents from a volcano lair.**
+**Orchestrate AI agents from a 3D volcano lair.**
 
 [![Desktop builds](https://github.com/kkwcb/midasoperandi/actions/workflows/desktop.yml/badge.svg?branch=main)](https://github.com/kkwcb/midasoperandi/actions/workflows/desktop.yml)
 <br>
@@ -14,7 +14,9 @@
 
 You’re **Big Boss**. Call your agents to the conference table, pitch an idea and listen to the objections. Pick the people you need and assign each one a deliverable. Watch them leave the room, walk to their terminals and get to work. If an agent needs permission to change a file, the decision lands on your desk.
 
-**Midas Operandi** is a Three.js desktop game for macOS, Windows and Linux. Connect the Codex CLI to put your crew to work on real files, or take a disposable team for a spin offline. The game runs in its own Electron window.
+**Midas Operandi** is a desktop platform for AI agent orchestration with a gamified 3D interface. Connect the Codex CLI to delegate tasks in a shared workspace, follow handoffs and review edits. You can also [schedule recurring checks and reports](docs/setup.md#assign-a-watch), from GitHub release alerts to a daily team briefing.
+
+Built with Three.js and Electron for macOS, Windows and Linux. Try the training lair offline with a temporary team, scripted replies and sample data.
 
 ## Start playing
 
@@ -65,9 +67,9 @@ Choose **Explore the lair** for a persistent team. Click a mint diamond to follo
 | --- | --- |
 | ![Operative profile with medals and service history](docs/gallery/profile.jpg) | ![Two off-duty agents exchanging speech bubbles on the sofas](docs/gallery/lounge.jpg) |
 | Hire up to 32 agents. Edit portraits, roles and memories. Shared missions earn credit for everyone who delivered a step. | Idle agents sit down for a chat. Change the subject with **Next topic**. An assignment or a meeting pulls them back to work. |
-| **IT** · Put an agent on watch | **Trading** · Follow the money |
+| **IT** · Schedule checks and reports | **Trading** · Follow the money |
 | ![An agent’s watch reports a threshold crossing](docs/gallery/watch.jpg) | ![Trading room with sample wallet balance and recent trades](docs/gallery/trading.jpg) |
-| Assign weather, stocks, public posts, releases, uptime checks, reminders or reports. Turn a reading into a follow-up mission. | Track the $1 million goal, wallet, last 24 hours of activity and recent trade P/L. The Polymarket US dashboard only reads data. |
+| Open **Watches** to have an agent check the weather, track a stock, monitor releases or prepare a report on a schedule. Turn an alert into a follow-up task. | Track the $1 million goal, wallet, last 24 hours of activity and recent trade P/L. The Polymarket US dashboard only reads data. |
 
 <details>
 <summary><strong>More rooms and controls</strong> · CEO office, Finance, training and notifications</summary>

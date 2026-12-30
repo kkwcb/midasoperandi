@@ -95,6 +95,8 @@ The optional Swift edition uses file-based access. It accepts a single bearer to
 
 ## Assign a watch
 
+A **watch** is a scheduled task that an agent owns. For example, ask an agent to check for new GitHub releases every hour or prepare a daily report on your workspace. Checks run while the app is open, including in [background mode](#alerts-when-you-step-away).
+
 Open **Watches** and select a source. If the team already has watches, use **Add watch**. Choose the agent, interval and alert rule. Click **Start watch**. Check the report's source and timestamp before relying on a reading. The IT room display rotates compact results. Full post text, report contents, file names and errors stay off that wall.
 
 | Source | Try | What to expect |
